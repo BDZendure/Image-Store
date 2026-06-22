@@ -1,6 +1,6 @@
 import { App, CachedMetadata, Notice, TFile, TFolder } from "obsidian";
 import { downloadImage } from "./downloader";
-import { buildBasename, extensionFromUrl, sanitize } from "./filename";
+import { buildBasename, extensionFromUrl } from "./filename";
 import { firstAuthor, isProcessableImageUrl, wikilinkFor } from "./frontmatter";
 
 export class Processor {
