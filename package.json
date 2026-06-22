@@ -1,0 +1,24 @@
+{
+  "name": "image-store",
+  "version": "0.1.0",
+  "description": "Obsidian plugin that downloads frontmatter image URLs into a sibling Images/ folder and rewrites them as internal wikilinks.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": ["obsidian-plugin"],
+  "author": "Blake Zhang",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.20.0",
+    "obsidian": "^1.5.7",
+    "tslib": "^2.6.2",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  }
+}

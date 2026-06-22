@@ -1,0 +1,9 @@
+{
+  "id": "image-store",
+  "name": "Image Store",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Downloads frontmatter image URLs into a sibling Images/ folder and rewrites them as internal wikilinks.",
+  "author": "Blake Zhang",
+  "isDesktopOnly": false
+}
