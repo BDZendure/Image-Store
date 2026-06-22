@@ -36,7 +36,8 @@ export class Processor {
         ? "Images"
         : `${parentPath}/Images`;
       const ext = extensionFromUrl(url);
-      const targetPath = `${imagesFolder}/${basename}.${ext}`;
+      const filename = `${basename}.${ext}`;
+      const targetPath = `${imagesFolder}/${filename}`;
 
       await this.ensureFolder(imagesFolder);
 
@@ -47,7 +48,7 @@ export class Processor {
       }
 
       await this.app.fileManager.processFrontMatter(file, (mut) => {
-        mut.image = wikilinkFor(basename);
+        mut.image = wikilinkFor(filename);
       });
     } catch (err) {
       const reason = err instanceof Error ? err.message : String(err);

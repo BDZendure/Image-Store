@@ -131,7 +131,8 @@ var Processor = class {
       const parentPath = (_b = (_a = file.parent) == null ? void 0 : _a.path) != null ? _b : "";
       const imagesFolder = parentPath === "" || parentPath === "/" ? "Images" : `${parentPath}/Images`;
       const ext = extensionFromUrl(url);
-      const targetPath = `${imagesFolder}/${basename}.${ext}`;
+      const filename = `${basename}.${ext}`;
+      const targetPath = `${imagesFolder}/${filename}`;
       await this.ensureFolder(imagesFolder);
       const existing = this.app.vault.getAbstractFileByPath(targetPath);
       if (!existing) {
@@ -139,7 +140,7 @@ var Processor = class {
         await this.app.vault.createBinary(targetPath, data);
       }
       await this.app.fileManager.processFrontMatter(file, (mut) => {
-        mut.image = wikilinkFor(basename);
+        mut.image = wikilinkFor(filename);
       });
     } catch (err) {
       const reason = err instanceof Error ? err.message : String(err);

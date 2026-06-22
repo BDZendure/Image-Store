@@ -18,7 +18,7 @@
 - Multi-author: first author only.
 - Extension: parsed from URL pathname; fallback `jpg`.
 - Collisions: reuse existing file at target path; skip download.
-- Wikilink format: `[[basename]]` (no extension, no quotes).
+- Wikilink format: `[[basename.ext]]` (extension included so Obsidian's frontmatter resolver finds the image file; without it the link resolves to a note instead).
 - Silent skip when: `image` missing, empty, non-string, or not `http(s)://...`; `title` missing/non-string/empty after sanitize.
 - Download failure → `new Notice('Image Store: <reason>')`; frontmatter untouched.
 - No settings UI, no commands, no styles.
@@ -755,7 +755,7 @@ Body text.
 
 Expected after a few seconds:
 - File `Books/Images/Knight Commander of the Doomed Heroes-오늘도요.jpg` exists.
-- The `image:` line in `Sample.md` is now `image: "[[Knight Commander of the Doomed Heroes-오늘도요]]"` (Obsidian's `processFrontMatter` may quote the value — that's expected and still renders as a wikilink).
+- The `image:` line in `Sample.md` is now `image: "[[Knight Commander of the Doomed Heroes-오늘도요.jpg]]"` (Obsidian's `processFrontMatter` may quote the value — that's expected and still renders as a wikilink).
 - All other frontmatter fields untouched.
 - The note opens with the image visible as an embedded link.
 
@@ -819,7 +819,7 @@ image: https://cdn.novelupdates.com/images/2026/01/Knight-Commander-of-the-Doome
 ---
 ```
 
-Expected: `Images/Root Note.jpg` is created at vault root; frontmatter is rewritten to `[[Root Note]]`.
+Expected: `Images/Root Note.jpg` is created at vault root; frontmatter is rewritten to `[[Root Note.jpg]]`.
 
 - [ ] **Step 9: Reuse-existing-file test**
 

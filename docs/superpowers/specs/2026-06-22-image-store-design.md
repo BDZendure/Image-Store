@@ -22,7 +22,7 @@ title: Knight Commander of the Doomed Heroes
 After processing:
 
 - The file `Books/Images/Knight Commander of the Doomed Heroes-오늘도요.jpg` exists.
-- The note's frontmatter `image` field is rewritten to `[[Knight Commander of the Doomed Heroes-오늘도요]]`.
+- The note's frontmatter `image` field is rewritten to `[[Knight Commander of the Doomed Heroes-오늘도요.jpg]]`. The extension is included because Obsidian's frontmatter wikilink resolver needs the full filename for non-markdown files; without it, the link resolves to a note rather than the image.
 - All other frontmatter fields are unchanged.
 
 If the note has no `image` field, an empty/non-URL `image` field, or any required precondition is missing, the plugin does nothing (silent skip).
@@ -62,7 +62,7 @@ Image-Store/
 - **`src/frontmatter.ts`** — Pure functions:
   - `isProcessableImageUrl(value: unknown): value is string` — true only for strings starting with `http://` or `https://`.
   - `firstAuthor(value: unknown): string | undefined` — handles `string`, `string[]`, or missing/empty.
-  - `wikilinkFor(basename: string): string` — returns `[[basename]]` (no extension, per spec).
+  - `wikilinkFor(name: string): string` — returns `[[name]]`. The processor passes the full filename (`basename.ext`) so the resulting frontmatter link resolves to the image file in Obsidian.
 
 ### Data flow
 
@@ -77,7 +77,7 @@ Image-Store/
    - `ext` = `extensionFromUrl(url)`.
 5. **Ensure folder exists.** If `vault.getAbstractFileByPath(imagesFolder)` returns `null`, call `vault.createFolder(imagesFolder)`. (Checking first avoids racing on the "folder exists" error message, which is not part of Obsidian's documented contract.)
 6. **Reuse-or-download.** If `vault.getAbstractFileByPath(targetPath)` returns an existing file → skip download. Otherwise call `downloadImage(url)` and `vault.createBinary(targetPath, data)`.
-7. **Rewrite frontmatter.** `app.fileManager.processFrontMatter(file, fm => { fm.image = wikilinkFor(basename) })`. This API safely mutates only the `image` field.
+7. **Rewrite frontmatter.** `app.fileManager.processFrontMatter(file, fm => { fm.image = wikilinkFor(`${basename}.${ext}`) })`. This API safely mutates only the `image` field.
 
 ### Re-entrancy
 
@@ -135,6 +135,6 @@ Standard Obsidian plugin scaffold:
 | Illegal filename chars | Strip entirely |
 | Missing/invalid `image` field | Silent skip |
 | Download failure | `Notice` shown; note untouched |
-| Wikilink format | `[[basename]]` (no extension) |
+| Wikilink format | `[[basename.ext]]` (extension included; required for Obsidian frontmatter to resolve to the image file) |
 | Backfill | None |
 | Tests | Vitest for pure modules |
